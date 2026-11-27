@@ -2,6 +2,7 @@ import { db } from '@/db';
 import { users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 
 export async function POST(request: Request) {
   try {
@@ -13,13 +14,17 @@ export async function POST(request: Request) {
 
     const [existingUser] = await db.select().from(users).where(eq(users.name, username)).limit(1);
 
-    if (!existingUser) {
+    if (!existingUser || existingUser.password !== password) {
       return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
     }
 
-    if (existingUser.password !== password) {
-      return NextResponse.json({ error: 'Invalid username or password' }, { status: 401 });
-    }
+    const cookieStore = await cookies();
+    cookieStore.set('userId', String(existingUser.id), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7, // 1 week
+    });
 
     return NextResponse.json({ success: true, user: { id: existingUser.id, name: existingUser.name } }, { status: 200 });
   } catch (error) {

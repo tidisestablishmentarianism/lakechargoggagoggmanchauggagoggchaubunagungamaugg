@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Header from './components/Header';
 
 type Article = {
   id: number;
@@ -57,28 +58,18 @@ export default function Home() {
 
   return (
     <div className="w-full min-h-screen bg-red-100 pb-12">
-      <div className="flex flex-row px-24 py-4 justify-between sm:flex-row bg-red-500 items-center text-white">
-        <h1 className="font-bold text-lg">
-          Мой сайтㅤ
-          <input type="text" name="username" placeholder="Ddtlbnt bvz">
-          </input>
-        </h1>
-        <div className="flex flex-row gap-4 px-24 items-center">
-          <a href="/login">Button1</a>
-          <a href="/register">Button2</a>
-          <span>Button3</span>
-          <span>Button4</span>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="bg-white text-red-500 px-4 py-2 rounded font-medium hover:bg-red-50 transition"
-          >
-            Добавить статью
-          </button>
-        </div>
+      <Header />
+      <div className="flex justify-between items-center px-20 pt-10">
+        <p className="text-xl font-semibold">
+          Digital решения для Вашего успеха
+        </p>
+        <button
+          onClick={() => setIsOpen(true)}
+          className="bg-red-500 text-white px-4 py-2 rounded font-medium hover:bg-red-600 transition shadow"
+        >
+          Добавить статью
+        </button>
       </div>
-      <p className="px-20 pt-10 text-xl font-semibold">
-        Digital решения для Вашего успеха
-      </p>
 
       {isOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
