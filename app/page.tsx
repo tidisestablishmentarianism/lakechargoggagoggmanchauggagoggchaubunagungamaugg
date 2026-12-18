@@ -57,7 +57,7 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-red-100 pb-12">
+    <div className="w-full min-h-screen bg-red-100 pb-12 text-black">
       <Header />
       <div className="flex justify-between items-center px-20 pt-10">
         <p className="text-xl font-semibold">
